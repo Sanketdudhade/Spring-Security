@@ -1,0 +1,39 @@
+package com.example.SecurityP04.Controller;
+
+import com.example.SecurityP04.Entity.UserListRequest;
+
+import com.example.SecurityP04.Service.UserService;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api")
+public class demoController {
+    @Autowired
+    private UserService service;
+    @PostMapping("/addUsers")
+    public String addUsers(@RequestBody UserListRequest request){
+        service.saveUsers(request.getUsers());
+        return "Users added Successfully";
+    }
+    @GetMapping("/public")
+    public String publicMethod(){
+        return "This is public method";
+    }
+
+    @GetMapping("/admin")
+    public String adminMethod(){
+        return "This is admin method";
+    }
+
+
+    @GetMapping("/user")
+    public String userMethod(){
+        return "This is user method";
+    }
+
+
+}
